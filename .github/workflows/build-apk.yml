@@ -28,6 +28,11 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Debug gradle
+        run: |
+          ls -la gradle/wrapper/
+          ./gradlew --version
+
       - name: Build Debug APK
         run: ./gradlew assembleDebug --info --stacktrace
 
