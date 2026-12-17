@@ -27,6 +27,15 @@ jobs:
           arguments: assembleDebug --info --stacktrace
           cache-disabled: true
 
+      - name: Upload Gradle logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-logs
+          path: |
+            **/build/reports/**
+            **/.gradle/logs/**
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
