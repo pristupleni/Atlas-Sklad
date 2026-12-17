@@ -20,12 +20,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Generate Gradle Wrapper
+        run: gradle wrapper --gradle-version 8.14
+
       - name: Build Debug APK
-        uses: gradle/gradle-build-action@v2
-        with:
-          gradle-version: 8.14
-          arguments: assembleDebug --info --stacktrace
-          cache-disabled: true
+        run: ./gradlew assembleDebug --info --stacktrace
 
       - name: Upload Gradle logs
         if: always()
