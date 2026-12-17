@@ -26,6 +26,12 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
+      - name: Debug wrapper
+        run: |
+          ls -la gradle/wrapper/
+          file gradle/wrapper/gradle-wrapper.jar
+          ./gradlew --version
+
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
 
