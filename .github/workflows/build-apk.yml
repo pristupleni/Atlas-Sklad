@@ -27,6 +27,20 @@ jobs:
           arguments: assembleDebug --info --stacktrace
           cache-disabled: true
 
+      - name: Upload Gradle output
+        if: always()
+        run: |
+          find . -name "*.log" -path "*/.gradle/*" -exec cp {} /tmp/ \;
+          find . -name "*.txt" -path "*/build/*" -exec cp {} /tmp/ \;
+          ls -la /tmp/*.log /tmp/*.txt 2>/dev/null || true
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: /tmp/
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
