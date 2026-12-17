@@ -20,30 +20,12 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+      - name: Build Debug APK
+        uses: gradle/gradle-build-action@v2
         with:
           gradle-version: 8.14
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
-      - name: Debug gradle
-        run: |
-          ls -la gradle/wrapper/
-          ./gradlew --version
-
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --info --stacktrace
-
-      - name: Upload Gradle logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: gradle-logs
-          path: |
-            **/build/reports/**
-            **/.gradle/logs/**
+          arguments: assembleDebug --info --stacktrace
+          cache-disabled: true
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
