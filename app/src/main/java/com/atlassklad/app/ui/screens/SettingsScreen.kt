@@ -77,12 +77,6 @@ fun SettingsScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(viewModel.activeProfile.name, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
-                            Surface(
-                                shape = RoundedCornerShape(6.dp),
-                                color = MaterialTheme.colorScheme.primary
-                            ) {
-                                Text("PRO", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
-                            }
                         }
                         Text(if (viewModel.activeProfile.isGuest) "Режим Гостя (Локально)" else viewModel.activeProfile.email, style = MaterialTheme.typography.bodySmall)
                     }
