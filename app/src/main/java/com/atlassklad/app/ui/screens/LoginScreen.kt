@@ -5,8 +5,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Store
@@ -15,14 +17,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.atlassklad.app.ui.AppViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
     viewModel: AppViewModel,
@@ -37,15 +37,16 @@ fun LoginScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .background(MaterialTheme.colorScheme.background),
+                .background(MaterialTheme.colorScheme.background)
+                .verticalScroll(rememberScrollState()),
             contentAlignment = Alignment.Center
         ) {
             Card(
                 modifier = Modifier
-                    .fillMaxWidth(0.92f)
+                    .fillMaxWidth()
                     .padding(16.dp),
                 shape = RoundedCornerShape(24.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
             ) {
                 Column(
                     modifier = Modifier.padding(24.dp),
@@ -67,7 +68,6 @@ fun LoginScreen(
                     }
 
                     Spacer(modifier = Modifier.height(16.dp))
-
                     Text(
                         text = "АтласСклад",
                         style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
@@ -82,11 +82,10 @@ fun LoginScreen(
 
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    // Saved local profile chips for 1-tap quick switch
                     if (viewModel.profiles.isNotEmpty()) {
                         Text(
-                            text = "Сохраненные профили на устройстве:",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            text = "Сохранённые профили на устройстве",
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(bottom = 8.dp)
@@ -97,16 +96,20 @@ fun LoginScreen(
                                 .fillMaxWidth()
                                 .padding(bottom = 16.dp)
                         ) {
-                            items(viewModel.profiles) { p ->
+                            items(viewModel.profiles) { profile ->
                                 FilterChip(
-                                    selected = p.id == viewModel.activeProfile.id,
+                                    selected = profile.id == viewModel.activeProfile.id,
                                     onClick = {
-                                        viewModel.switchProfile(p.id)
+                                        viewModel.switchProfile(profile.id)
                                         onLoginSuccess()
                                     },
-                                    label = { Text(if (p.isGuest) "Гость" else p.name) },
+                                    label = { Text(if (profile.isGuest) "Гость" else profile.name) },
                                     leadingIcon = {
-                                        Icon(Icons.Default.AccountCircle, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Icon(
+                                            Icons.Default.AccountCircle,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(16.dp)
+                                        )
                                     }
                                 )
                             }
@@ -116,34 +119,39 @@ fun LoginScreen(
                     OutlinedTextField(
                         value = nameOrStore,
                         onValueChange = { nameOrStore = it; errorMessage = "" },
-                        label = { Text("Имя или Название магазина") },
+                        label = { Text("Имя или название магазина") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
-
                     Spacer(modifier = Modifier.height(12.dp))
-
                     OutlinedTextField(
                         value = email,
                         onValueChange = { email = it; errorMessage = "" },
-                        label = { Text("Gmail / Email адрес") },
+                        label = { Text("Email для профиля") },
+                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Email),
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
 
                     if (errorMessage.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text(errorMessage, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            errorMessage,
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall
+                        )
                     }
 
                     Spacer(modifier = Modifier.height(20.dp))
-
                     Button(
                         onClick = {
-                            if (nameOrStore.isBlank() || email.isBlank()) {
-                                errorMessage = "Заполните имя и email для входа"
+                            val normalizedEmail = email.trim()
+                            if (nameOrStore.isBlank()) {
+                                errorMessage = "Укажите имя или название магазина"
+                            } else if (!android.util.Patterns.EMAIL_ADDRESS.matcher(normalizedEmail).matches()) {
+                                errorMessage = "Введите корректный адрес электронной почты"
                             } else {
-                                viewModel.loginWithGmail(nameOrStore, email)
+                                viewModel.loginWithGmail(nameOrStore.trim(), normalizedEmail)
                                 onLoginSuccess()
                             }
                         },
@@ -152,11 +160,10 @@ fun LoginScreen(
                             .height(50.dp),
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Войти / Зарегистрироваться по Gmail", fontWeight = FontWeight.Bold)
+                        Text("Создать / открыть локальный профиль", fontWeight = FontWeight.Bold)
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))
-
                     OutlinedButton(
                         onClick = {
                             viewModel.loginAsGuest()
@@ -167,7 +174,7 @@ fun LoginScreen(
                             .height(50.dp),
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Войти как Гость (1 нажатие)", fontWeight = FontWeight.Bold)
+                        Text("Продолжить как гость", fontWeight = FontWeight.Bold)
                     }
                 }
             }
