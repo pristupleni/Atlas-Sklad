@@ -84,7 +84,7 @@ fun AtlasTopAppBar(
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
-            androidx.compose.material3.Box {
+            androidx.compose.foundation.layout.Box {
                 IconButton(onClick = { menuExpanded = true }) {
                     Icon(Icons.Default.MoreVert, contentDescription = "Дополнительные действия")
                 }
