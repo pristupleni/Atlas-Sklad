@@ -9,11 +9,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -47,9 +48,7 @@ fun AtlasTopAppBar(
 
     TopAppBar(
         title = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
@@ -74,7 +73,7 @@ fun AtlasTopAppBar(
         },
         navigationIcon = {
             IconButton(onClick = onOpenDrawer) {
-                Icon(Icons.Default.MoreVert, contentDescription = "Открыть меню разделов")
+                Icon(Icons.Default.Menu, contentDescription = "Открыть меню разделов")
             }
         },
         actions = {
@@ -108,7 +107,6 @@ fun AtlasTopAppBar(
                     )
                     DropdownMenuItem(
                         text = { Text("Валюта: ${viewModel.activeCurrency}") },
-                        leadingIcon = { Text("¤", fontWeight = FontWeight.Bold) },
                         onClick = { menuExpanded = false }
                     )
                     CurrencyUtil.currencies.forEach { currency ->
@@ -139,7 +137,11 @@ fun AtlasTopAppBar(
                     DropdownMenuItem(
                         text = { Text("Выйти") },
                         leadingIcon = {
-                            Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                            Icon(
+                                Icons.AutoMirrored.Filled.ExitToApp,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.error
+                            )
                         },
                         onClick = {
                             viewModel.showLogoutDialog = true
