@@ -21,9 +21,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.atlassklad.app.data.model.Contact
 import com.atlassklad.app.ui.AppViewModel
 import com.atlassklad.app.ui.components.DemoDataBanner
+import com.atlassklad.app.ui.theme.*
 import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -51,24 +53,24 @@ fun ContactsScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Контакты", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+            Text("Контакты", style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold))
             Button(
                 onClick = {
                     editingContact = null
                     showContactDialog = true
                 },
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(RadiusM)
             ) {
                 Icon(Icons.Default.Add, contentDescription = null)
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(SpacingXS))
                 Text("Контакт")
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(SpacingM))
 
         // Type Filter Chips
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(SpacingXS)) {
             listOf("Все", "Покупатель", "Поставщик", "Партнер").forEach { type ->
                 FilterChip(
                     selected = selectedTypeFilter == type,
@@ -82,7 +84,7 @@ fun ContactsScreen(
             DemoDataBanner(onRemoveDemoData = { viewModel.toggleDemoData(false) })
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(SpacingM))
 
         if (filteredContacts.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -91,14 +93,14 @@ fun ContactsScreen(
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(SpacingM)
             ) {
                 items(filteredContacts) { contact ->
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp)
+                        shape = RoundedCornerShape(RadiusL)
                     ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
+                        Column(modifier = Modifier.padding(SpacingM)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically
@@ -117,7 +119,7 @@ fun ContactsScreen(
                                     )
                                 }
 
-                                Spacer(modifier = Modifier.width(12.dp))
+                                Spacer(modifier = Modifier.width(SpacingM))
 
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(contact.name, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
@@ -125,7 +127,7 @@ fun ContactsScreen(
                                 }
 
                                 Surface(
-                                    shape = RoundedCornerShape(8.dp),
+                                    shape = RoundedCornerShape(SpacingXS),
                                     color = MaterialTheme.colorScheme.secondaryContainer
                                 ) {
                                     Text(
@@ -137,7 +139,7 @@ fun ContactsScreen(
                                 }
                             }
 
-                            Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(SpacingM))
 
                             // Action Shortcuts: Call, Chat, Telegram, WhatsApp
                             Row(
@@ -153,7 +155,7 @@ fun ContactsScreen(
                                     modifier = Modifier.height(36.dp)
                                 ) {
                                     Icon(Icons.Default.Phone, contentDescription = null, modifier = Modifier.size(14.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Spacer(modifier = Modifier.width(SpacingXS))
                                     Text("Звонок", fontSize = 11.sp)
                                 }
 
@@ -163,7 +165,7 @@ fun ContactsScreen(
                                     modifier = Modifier.height(36.dp)
                                 ) {
                                     Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null, modifier = Modifier.size(14.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Spacer(modifier = Modifier.width(SpacingXS))
                                     Text("Чат", fontSize = 11.sp)
                                 }
 
@@ -220,16 +222,16 @@ private fun ContactEditorDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (initialContact == null) "Добавить контакт" else "Изменить контакт", fontWeight = FontWeight.Bold) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Имя / Компания *") })
-                OutlinedTextField(value = phone, onValueChange = { phone = it }, label = { Text("Номер телефона *") })
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(SpacingXS)) {
+                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Имя / Компания *") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = phone, onValueChange = { phone = it }, label = { Text("Номер телефона *") }, modifier = Modifier.fillMaxWidth())
+                Row(horizontalArrangement = Arrangement.spacedBy(SpacingXS)) {
                     listOf("Покупатель", "Поставщик", "Партнер").forEach { t ->
                         FilterChip(selected = type == t, onClick = { type = t }, label = { Text(t, fontSize = 11.sp) })
                     }
                 }
-                OutlinedTextField(value = tg, onValueChange = { tg = it }, label = { Text("Telegram (username)") })
-                OutlinedTextField(value = wa, onValueChange = { wa = it }, label = { Text("WhatsApp (номер)") })
+                OutlinedTextField(value = tg, onValueChange = { tg = it }, label = { Text("Telegram (username)") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = wa, onValueChange = { wa = it }, label = { Text("WhatsApp (номер)") }, modifier = Modifier.fillMaxWidth())
             }
         },
         confirmButton = {

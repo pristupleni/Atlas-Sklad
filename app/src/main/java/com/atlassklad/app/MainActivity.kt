@@ -22,6 +22,7 @@ import com.atlassklad.app.ui.AppViewModel
 import com.atlassklad.app.ui.components.*
 import com.atlassklad.app.ui.screens.*
 import com.atlassklad.app.ui.theme.AtlasSkladTheme
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -42,6 +43,9 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             AtlasSkladTheme(darkTheme = viewModel.isDarkTheme) {
+                var showSplash by remember { mutableStateOf(true) }
+                LaunchedEffect(Unit) { delay(800); showSplash = false }
+                Box(modifier = Modifier.fillMaxSize()) {
                 val navController = rememberNavController()
                 val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
                 val scope = rememberCoroutineScope()
@@ -165,6 +169,11 @@ class MainActivity : ComponentActivity() {
                         onSwitchAccount = { navController.navigate("login") },
                         onDismiss = { viewModel.showLogoutDialog = false }
                     )
+                }
+
+                if (showSplash) {
+                    AtlasSplashScreen(modifier = Modifier.fillMaxSize())
+                }
                 }
             }
         }

@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.atlassklad.app.ui.AppViewModel
+import com.atlassklad.app.ui.theme.*
 
 @Composable
 fun AtlasNavigationDrawer(
@@ -42,11 +43,11 @@ fun AtlasNavigationDrawer(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
-                    modifier = Modifier.padding(20.dp)
+                    modifier = Modifier.padding(SpacingM)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        horizontalArrangement = Arrangement.spacedBy(SpacingS)
                     ) {
                         Box(
                             modifier = Modifier
@@ -76,9 +77,9 @@ fun AtlasNavigationDrawer(
                             )
                         }
                     }
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(SpacingS))
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(SpacingXS),
                         color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
                         modifier = Modifier.clickable {
                             onCloseDrawer()
@@ -108,7 +109,7 @@ fun AtlasNavigationDrawer(
 
             HorizontalDivider()
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(SpacingXS))
 
             // Navigation Sections
             DrawerCategoryTitle("Разделы")
@@ -126,7 +127,7 @@ fun AtlasNavigationDrawer(
             DrawerItem(Icons.Default.BarChart, "Отчеты", "reports") { onNavigate("reports"); onCloseDrawer() }
             DrawerItem(Icons.Default.Settings, "Роли и настройки", "settings") { onNavigate("settings"); onCloseDrawer() }
 
-            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+            HorizontalDivider(modifier = Modifier.padding(vertical = SpacingXS))
 
             DrawerCategoryTitle("Быстрые действия")
 
@@ -147,7 +148,7 @@ fun AtlasNavigationDrawer(
                 viewModel.showLogoutDialog = true
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(SpacingL))
         }
     }
 }
@@ -157,7 +158,7 @@ private fun DrawerCategoryTitle(title: String) {
     Text(
         text = title,
         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary),
-        modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)
+        modifier = Modifier.padding(horizontal = 20.dp, vertical = SpacingXS)
     )
 }
 

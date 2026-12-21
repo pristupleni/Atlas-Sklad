@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -25,6 +26,7 @@ import com.atlassklad.app.data.model.SaleItem
 import com.atlassklad.app.ui.AppViewModel
 import com.atlassklad.app.util.CurrencyUtil
 import com.atlassklad.app.util.PdfUtil
+import com.atlassklad.app.ui.theme.*
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -71,7 +73,7 @@ fun SalesScreen(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(SpacingXS)
                 ) {
                     OutlinedTextField(
                         value = selectedCustomer,
@@ -84,14 +86,14 @@ fun SalesScreen(
                         onClick = { showAddContactDialog = true },
                         modifier = Modifier
                             .size(50.dp)
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(RadiusM))
                             .background(MaterialTheme.colorScheme.primaryContainer)
                     ) {
                         Icon(Icons.Default.PersonAdd, contentDescription = "Добавить контакта", tint = MaterialTheme.colorScheme.primary)
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(SpacingM))
 
                 // Cart Header
                 Row(
@@ -102,12 +104,12 @@ fun SalesScreen(
                     Text("Корзина товаров (${cartItems.size})", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
                     Button(onClick = { showAddProductModal = true }) {
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
+                        Spacer(modifier = Modifier.width(SpacingXS))
                         Text("+ Товар")
                     }
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(SpacingXS))
 
                 // Cart Items List
                 if (cartItems.isEmpty()) {
@@ -119,7 +121,7 @@ fun SalesScreen(
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text("Корзина пуста", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(SpacingXS))
                             OutlinedButton(onClick = { showAddProductModal = true }) {
                                 Text("Выбрать товар из склада")
                             }
@@ -128,12 +130,15 @@ fun SalesScreen(
                 } else {
                     LazyColumn(
                         modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                        verticalArrangement = Arrangement.spacedBy(SpacingXS)
                     ) {
                         items(cartItems) { item ->
-                            Card(modifier = Modifier.fillMaxWidth()) {
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(RadiusM)
+                            ) {
                                 Row(
-                                    modifier = Modifier.padding(10.dp),
+                                    modifier = Modifier.padding(SpacingM),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -155,15 +160,15 @@ fun SalesScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(SpacingM))
 
                 // Discount & Payment Method Controls
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(RadiusM),
                     color = MaterialTheme.colorScheme.surfaceVariant,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
+                    Column(modifier = Modifier.padding(SpacingM)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -177,9 +182,9 @@ fun SalesScreen(
                                 singleLine = true
                             )
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(SpacingXS))
                         Text("Способ оплаты:", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall)
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(SpacingXS)) {
                             listOf("Наличные", "Карта", "Перевод", "В долг").forEach { mode ->
                                 FilterChip(
                                     selected = paymentMethod == mode,
@@ -191,7 +196,7 @@ fun SalesScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(SpacingM))
 
                 // Total Amount and Checkout Button
                 Row(
@@ -230,7 +235,7 @@ fun SalesScreen(
                         modifier = Modifier
                             .height(50.dp)
                             .width(160.dp),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(RadiusM)
                     ) {
                         Text("Провести чек", fontWeight = FontWeight.Bold)
                     }
@@ -241,22 +246,22 @@ fun SalesScreen(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .padding(SpacingM),
+                verticalArrangement = Arrangement.spacedBy(SpacingM)
             ) {
                 items(viewModel.sales) { sale ->
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp)
+                        shape = RoundedCornerShape(RadiusL)
                     ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
+                        Column(modifier = Modifier.padding(SpacingM)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text("Чек №${sale.id.takeLast(6)}", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = RoundedCornerShape(SpacingXS),
                                     color = if (sale.isReturned) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer
                                 ) {
                                     Text(
@@ -270,7 +275,7 @@ fun SalesScreen(
                             Text("Покупатель: ${sale.customerName}", style = MaterialTheme.typography.bodySmall)
                             Text("Товары: ${sale.items.joinToString { "${it.productName} (${it.quantity} ${it.unit})" }}", style = MaterialTheme.typography.bodySmall)
 
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(SpacingS))
 
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -301,7 +306,7 @@ fun SalesScreen(
 
                                     if (!sale.isReturned) {
                                         IconButton(onClick = { viewModel.returnSale(sale.id) }) {
-                                            Icon(Icons.Default.Undo, contentDescription = "Возврат", tint = MaterialTheme.colorScheme.error)
+                                            Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = "Возврат", tint = MaterialTheme.colorScheme.error)
                                         }
                                     }
                                 }
@@ -324,11 +329,11 @@ fun SalesScreen(
                 } else {
                     LazyColumn(
                         modifier = Modifier.height(280.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                        verticalArrangement = Arrangement.spacedBy(SpacingXS)
                     ) {
                         items(viewModel.products) { p ->
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(SpacingXS),
                                 color = MaterialTheme.colorScheme.surfaceVariant,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -346,7 +351,7 @@ fun SalesScreen(
                                     }
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(10.dp),
+                                    modifier = Modifier.padding(SpacingM),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Text(p.name, fontWeight = FontWeight.Bold)
@@ -370,9 +375,9 @@ fun SalesScreen(
             onDismissRequest = { showAddContactDialog = false },
             title = { Text("+ Новый контакт", fontWeight = FontWeight.Bold) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Имя покупателя") })
-                    OutlinedTextField(value = phone, onValueChange = { phone = it }, label = { Text("Телефон") })
+                Column(verticalArrangement = Arrangement.spacedBy(SpacingXS)) {
+                    OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Имя покупателя") }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(value = phone, onValueChange = { phone = it }, label = { Text("Телефон") }, modifier = Modifier.fillMaxWidth())
                 }
             },
             confirmButton = {

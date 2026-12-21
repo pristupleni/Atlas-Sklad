@@ -120,7 +120,7 @@ fun QrScannerDialog(
                                                     for (barcode in barcodes) {
                                                         val rawValue = barcode.rawValue
                                                         if (!rawValue.isNull_or_blank_safe()) {
-                                                            onCodeScanned(rawValue)
+                                                            onCodeScanned(rawValue!!)
                                                             break
                                                         }
                                                     }

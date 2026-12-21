@@ -15,10 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.atlassklad.app.ui.AppViewModel
 import com.atlassklad.app.util.CurrencyUtil
+import com.atlassklad.app.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,23 +35,24 @@ fun AtlasTopAppBar(
         title = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(SpacingS)
             ) {
                 // Online dot
                 Box(
                     modifier = Modifier
                         .size(10.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF22C55E)) // Bright green online dot
+                        .background(Color(0xFF22C55E))
                 )
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 // Clickable active role badge
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(RadiusS),
                     color = MaterialTheme.colorScheme.primaryContainer,
                     modifier = Modifier.clickable { viewModel.showRoleSwitchDialog = true }
                 ) {
@@ -86,7 +89,7 @@ fun AtlasTopAppBar(
             // Currency Selector
             Box {
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(SpacingXS),
                     color = MaterialTheme.colorScheme.secondaryContainer,
                     modifier = Modifier.clickable { currencyDropdownExpanded = true }
                 ) {

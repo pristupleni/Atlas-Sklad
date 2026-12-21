@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.atlassklad.app.data.model.OperationLog
+import com.atlassklad.app.ui.theme.*
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -35,15 +36,15 @@ fun HistoryLogDialog(
                     modifier = Modifier
                         .height(350.dp)
                         .fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(SpacingXS)
                 ) {
                     items(logs) { log ->
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(SpacingXS),
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Column(modifier = Modifier.padding(10.dp)) {
+                            Column(modifier = Modifier.padding(SpacingM)) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
@@ -59,7 +60,7 @@ fun HistoryLogDialog(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                                     )
                                 }
-                                Spacer(modifier = Modifier.height(4.dp))
+                                Spacer(modifier = Modifier.height(SpacingXS))
                                 Text(
                                     text = log.details,
                                     style = MaterialTheme.typography.bodySmall,

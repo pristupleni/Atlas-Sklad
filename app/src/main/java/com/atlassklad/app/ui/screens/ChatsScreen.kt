@@ -28,6 +28,7 @@ import com.atlassklad.app.data.model.ChatMessage
 import com.atlassklad.app.data.model.Contact
 import com.atlassklad.app.ui.AppViewModel
 import com.atlassklad.app.util.AudioUtil
+import com.atlassklad.app.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,11 +50,11 @@ fun ChatsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
+                .padding(SpacingM)
         ) {
-            Text("Чаты и Переписка", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+            Text("Чаты и Переписка", style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold))
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(SpacingM))
 
             OutlinedTextField(
                 value = searchQuery,
@@ -61,10 +62,10 @@ fun ChatsScreen(
                 placeholder = { Text("Поиск чата по имени...") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(RadiusM)
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(SpacingM))
 
             if (filteredContacts.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -73,18 +74,18 @@ fun ChatsScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(SpacingXS)
                 ) {
                     items(filteredContacts) { contact ->
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable { selectedContact = contact },
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(RadiusL),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                         ) {
                             Row(
-                                modifier = Modifier.padding(12.dp),
+                                modifier = Modifier.padding(SpacingM),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Box(
@@ -100,7 +101,7 @@ fun ChatsScreen(
                                     )
                                 }
 
-                                Spacer(modifier = Modifier.width(12.dp))
+                                Spacer(modifier = Modifier.width(SpacingM))
 
                                 Column(modifier = Modifier.weight(1f)) {
                                     Row(
@@ -109,7 +110,7 @@ fun ChatsScreen(
                                     ) {
                                         Text(contact.name, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
                                         Surface(
-                                            shape = RoundedCornerShape(6.dp),
+                                            shape = RoundedCornerShape(SpacingXS),
                                             color = MaterialTheme.colorScheme.secondaryContainer
                                         ) {
                                             Text(
@@ -242,7 +243,7 @@ fun ChatsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                horizontalArrangement = Arrangement.spacedBy(SpacingXS)
             ) {
                 listOf("Спасибо за заказ!", "Товар на складе", "Ждем оплату", "Отправили накладную").forEach { template ->
                     AssistChip(
@@ -258,7 +259,7 @@ fun ChatsScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
-                    modifier = Modifier.padding(8.dp),
+                    modifier = Modifier.padding(SpacingXS),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = { /* Pick photo */ }) {

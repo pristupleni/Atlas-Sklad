@@ -20,6 +20,7 @@ import com.atlassklad.app.data.model.Document
 import com.atlassklad.app.ui.AppViewModel
 import com.atlassklad.app.util.CurrencyUtil
 import com.atlassklad.app.util.PdfUtil
+import com.atlassklad.app.ui.theme.*
 import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -55,8 +56,8 @@ fun DebtsScreen(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .padding(SpacingM),
+                verticalArrangement = Arrangement.spacedBy(SpacingM)
             ) {
                 items(filteredDebts) { debt ->
                     val remaining = debt.amount - debt.paidAmount
@@ -64,9 +65,9 @@ fun DebtsScreen(
 
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp)
+                        shape = RoundedCornerShape(RadiusL)
                     ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
+                        Column(modifier = Modifier.padding(SpacingM)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -74,7 +75,7 @@ fun DebtsScreen(
                             ) {
                                 Text(debt.personName, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = RoundedCornerShape(SpacingXS),
                                     color = if (isPaid) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.errorContainer
                                 ) {
                                     Text(
@@ -88,7 +89,7 @@ fun DebtsScreen(
                             Text("Срок возврата: ${debt.dueDate.ifBlank { "Без срока" }}", style = MaterialTheme.typography.bodySmall)
                             Text("Всего долг: ${CurrencyUtil.format(debt.amount, viewModel.activeCurrency)} | Внесено: ${CurrencyUtil.format(debt.paidAmount, viewModel.activeCurrency)}", style = MaterialTheme.typography.bodySmall)
 
-                            Spacer(modifier = Modifier.height(10.dp))
+                            Spacer(modifier = Modifier.height(SpacingS))
 
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -116,11 +117,11 @@ fun DebtsScreen(
                                     PdfUtil.printOrSharePdf(context, "Расписка_${debt.personName}", receiptContent)
                                 }) {
                                     Icon(Icons.Default.Description, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Spacer(modifier = Modifier.width(SpacingXS))
                                     Text("Расписка")
                                 }
 
-                                Spacer(modifier = Modifier.width(8.dp))
+                                Spacer(modifier = Modifier.width(SpacingS))
 
                                 if (!isPaid) {
                                     Button(onClick = {
@@ -128,7 +129,7 @@ fun DebtsScreen(
                                         payAmountText = remaining.toInt().toString()
                                     }) {
                                         Icon(Icons.Default.Payments, contentDescription = null, modifier = Modifier.size(16.dp))
-                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Spacer(modifier = Modifier.width(SpacingXS))
                                         Text("Внести платёж")
                                     }
                                 }
@@ -146,12 +147,13 @@ fun DebtsScreen(
             onDismissRequest = { payingDebt = null },
             title = { Text("Внесение оплаты: ${d.personName}", fontWeight = FontWeight.Bold) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(SpacingXS)) {
                     Text("Остаток по долгу: ${d.amount - d.paidAmount} KGS")
                     OutlinedTextField(
                         value = payAmountText,
                         onValueChange = { payAmountText = it },
-                        label = { Text("Сумма платежа (KGS)") }
+                        label = { Text("Сумма платежа (KGS)") },
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
             },

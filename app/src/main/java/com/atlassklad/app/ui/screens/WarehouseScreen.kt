@@ -26,6 +26,7 @@ import com.atlassklad.app.ui.AppViewModel
 import com.atlassklad.app.ui.components.DemoDataBanner
 import com.atlassklad.app.util.CurrencyUtil
 import com.atlassklad.app.util.QrBarcodeUtil
+import com.atlassklad.app.ui.theme.*
 import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,71 +55,76 @@ fun WarehouseScreen(
                 p.qrCode.contains(searchQuery, ignoreCase = true)
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        // Tab Row (Склад vs Ревизия)
-        TabRow(selectedTabIndex = selectedTab) {
-            Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }) {
-                Text("Товары и остатки (${filteredProducts.size})", modifier = Modifier.padding(12.dp), fontWeight = FontWeight.Bold)
-            }
-            Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }) {
-                Text("Ревизия по зонам", modifier = Modifier.padding(12.dp), fontWeight = FontWeight.Bold)
-            }
-        }
-
-        if (viewModel.demoDataEnabled) {
-            DemoDataBanner(onRemoveDemoData = { viewModel.toggleDemoData(false) })
-        }
-
-        if (selectedTab == 0) {
-            // Search Bar & Action Buttons
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = { Text("Поиск по названию / SKU / QR...") },
-                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                    modifier = Modifier.weight(1f),
-                    singleLine = true,
-                    shape = RoundedCornerShape(12.dp)
-                )
-
-                // QR Scan Button
-                IconButton(
-                    onClick = {
-                        viewModel.scannedQrCodeResult = null
-                        viewModel.showQrScanner = true
-                    },
-                    modifier = Modifier
-                        .size(50.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(MaterialTheme.colorScheme.primaryContainer)
-                ) {
-                    Icon(Icons.Default.QrCodeScanner, contentDescription = "QR Сканер", tint = MaterialTheme.colorScheme.primary)
+Column(modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+        ) {
+            // Tab Row (Склад vs Ревизия)
+            TabRow(selectedTabIndex = selectedTab) {
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }) {
+                    Text("Товары и остатки (${filteredProducts.size})", modifier = Modifier.padding(12.dp), fontWeight = FontWeight.Bold)
                 }
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }) {
+                    Text("Ревизия по зонам", modifier = Modifier.padding(12.dp), fontWeight = FontWeight.Bold)
+                }
+            }
 
-                // Add Product Button
-                if (viewModel.canManageProducts()) {
-                    Button(
+            if (viewModel.demoDataEnabled) {
+                DemoDataBanner(onRemoveDemoData = { viewModel.toggleDemoData(false) })
+            }
+
+            if (selectedTab == 0) {
+                // Search Bar & Action Buttons
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        placeholder = { Text("Поиск...") },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                        modifier = Modifier
+                            .width(220.dp)
+                            .height(44.dp),
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp),
+                    )
+
+                    // QR Scan Button
+                    IconButton(
                         onClick = {
-                            editingProduct = null
-                            prefilledQrCode = ""
-                            showProductDialog = true
+                            viewModel.scannedQrCodeResult = null
+                            viewModel.showQrScanner = true
                         },
-                        modifier = Modifier.height(50.dp),
-                        shape = RoundedCornerShape(12.dp)
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(MaterialTheme.colorScheme.primaryContainer)
                     ) {
-                        Icon(Icons.Default.Add, contentDescription = null)
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("Товар")
+                        Icon(Icons.Default.QrCodeScanner, contentDescription = "QR Сканер", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                    }
+
+                    // Add Product Button
+                    if (viewModel.canManageProducts()) {
+                        Button(
+                            onClick = {
+                                editingProduct = null
+                                prefilledQrCode = ""
+                                showProductDialog = true
+                            },
+                            modifier = Modifier.height(44.dp),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(20.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Товар", fontSize = 14.sp)
+                        }
                     }
                 }
-            }
 
             // Products List
             if (filteredProducts.isEmpty()) {
@@ -129,7 +135,7 @@ fun WarehouseScreen(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(filteredProducts) { product ->
@@ -165,7 +171,7 @@ fun WarehouseScreen(
                 restockProduct = match
             } else {
                 // If new product, prefill QR in creation dialog
-                prefilledQrCode = code
+                prefilledQrCode = code!!
                 editingProduct = null
                 showProductDialog = true
             }
@@ -235,9 +241,9 @@ private fun ProductItemCard(
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp)
+        shape = RoundedCornerShape(RadiusM)
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(SpacingM)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -257,19 +263,19 @@ private fun ProductItemCard(
 
                 // Stock Badge
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(SpacingXS),
                     color = if (isLowStock) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer
                 ) {
                     Text(
                         text = "${product.quantity} ${product.unit}",
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = if (isLowStock) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        modifier = Modifier.padding(horizontal = SpacingXS, vertical = 4.dp)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(SpacingS))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -290,7 +296,7 @@ private fun ProductItemCard(
                     }
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(SpacingXS)) {
                     // QR button on card
                     IconButton(onClick = onShowQr) {
                         Icon(Icons.Default.QrCode, contentDescription = "Показать QR", tint = MaterialTheme.colorScheme.primary)
@@ -300,7 +306,7 @@ private fun ProductItemCard(
                             Icon(Icons.Default.AddShoppingCart, contentDescription = "Пополнить", tint = MaterialTheme.colorScheme.secondary)
                         }
                         IconButton(onClick = onEdit) {
-                            Icon(Icons.Default.Edit, contentDescription = "Изменить")
+                            Icon(Icons.Default.Edit, contentDescription = "Изменить", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -342,28 +348,28 @@ private fun ProductEditorDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 420.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(SpacingXS)
             ) {
                 // MAIN FIELDS TOP
                 OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Название товара *") }, modifier = Modifier.fillMaxWidth())
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(SpacingXS)) {
                     OutlinedTextField(value = qty, onValueChange = { qty = it }, label = { Text("Кол-во *") }, modifier = Modifier.weight(1f))
                     OutlinedTextField(value = unit, onValueChange = { unit = it }, label = { Text("Ед. изм.") }, modifier = Modifier.weight(1f))
                 }
                 OutlinedTextField(value = price, onValueChange = { price = it }, label = { Text("Цена продажи (KGS) *") }, modifier = Modifier.fillMaxWidth())
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(SpacingXS))
 
                 // SPOILER FOR EXTRA FIELDS
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(SpacingXS),
                     color = MaterialTheme.colorScheme.surfaceVariant,
                     modifier = Modifier.clickable { extraFieldsExpanded = !extraFieldsExpanded }
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(10.dp),
+                            .padding(SpacingM),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -373,10 +379,10 @@ private fun ProductEditorDialog(
                 }
 
                 AnimatedVisibility(visible = extraFieldsExpanded) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(SpacingXS)) {
                         OutlinedTextField(value = sku, onValueChange = { sku = it }, label = { Text("SKU / Артикул") }, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(value = buyPrice, onValueChange = { buyPrice = it }, label = { Text("Цена закупки") }, modifier = Modifier.fillMaxWidth())
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(SpacingXS)) {
                             OutlinedTextField(value = minStock, onValueChange = { minStock = it }, label = { Text("Мин. остаток") }, modifier = Modifier.weight(1f))
                             OutlinedTextField(value = dailyExpense, onValueChange = { dailyExpense = it }, label = { Text("Расход в день") }, modifier = Modifier.weight(1f))
                         }
@@ -433,7 +439,7 @@ private fun ProductQrViewDialog(product: Product, onDismiss: () -> Unit) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(SpacingM)
             ) {
                 qrBmp?.let {
                     Image(
@@ -502,7 +508,7 @@ private fun RevisionScreen(viewModel: AppViewModel) {
 
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Row(
-                        modifier = Modifier.padding(12.dp),
+                        modifier = Modifier.padding(SpacingM),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -560,13 +566,14 @@ private fun RevisionScreen(viewModel: AppViewModel) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp),
-            shape = RoundedCornerShape(12.dp)
+            shape = RoundedCornerShape(RadiusM)
         ) {
             Icon(Icons.Default.Verified, contentDescription = null)
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(SpacingXS))
             Text("Сформировать Акт ревизии в Документах")
         }
     }
 }
 
 private fun String?.isNull_or_blank_safe(): Boolean = this == null || this.isBlank()
+
